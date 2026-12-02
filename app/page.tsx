@@ -19,23 +19,25 @@ export default function Page() {
   return (
     <>
       <PromoBanner />
-      <Navbar />
-      <main>
-        <Hero />
-        <SolutionSimulator />
-        <About />
-        <Services />
-        <Portfolio />
-        <PageSpeedProof />
-        <UrlDiagnostic />
-        <ProjectCalculator />
-        <Process />
-        <Booking bookingUrl={bookingUrl} />
-        <Faq />
-        <FinalCta />
-      </main>
-      <Footer />
-      <WhatsAppFloat />
+      <div className="pt-10 [&>header]:top-10 [&>nav]:top-10">
+        <Navbar />
+        <main>
+          <Hero />
+          <SolutionSimulator />
+          <About />
+          <Services />
+          <Portfolio />
+          <PageSpeedProof />
+          <UrlDiagnostic />
+          <ProjectCalculator />
+          <Process />
+          <Booking bookingUrl={bookingUrl} />
+          <Faq />
+          <FinalCta />
+        </main>
+        <Footer />
+        <WhatsAppFloat />
+      </div>
     </>
   )
 }

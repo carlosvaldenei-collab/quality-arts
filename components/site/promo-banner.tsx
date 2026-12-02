@@ -41,33 +41,30 @@ export function PromoBanner() {
 
   return (
     <div
+      id="promo-banner"
       role="region"
       aria-label={copy.badge}
-      className="relative z-50 bg-royal text-white border-b border-white/15"
+      className="fixed inset-x-0 top-0 z-50 flex h-10 items-center bg-royal text-white shadow-sm"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 text-xs sm:px-6 sm:text-sm lg:px-8">
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <Gift className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-            <span>{copy.text}</span>
-          </span>
-
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 text-xs sm:px-6 lg:px-8">
+        <div className="flex flex-1 items-center justify-center gap-2 truncate">
+          <Gift className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+          <span className="truncate font-medium">{copy.text}</span>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold underline decoration-white/80 underline-offset-4 transition hover:text-amber-200"
+            className="shrink-0 font-semibold underline decoration-white/80 underline-offset-4 transition hover:text-amber-200"
           >
             {copy.ctaText}
           </a>
-
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 hidden items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white transition hover:bg-white/25 sm:inline-flex"
+            className="hidden shrink-0 items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-white transition hover:bg-white/25 sm:inline-flex"
           >
-            <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-300" />
+            <WhatsAppIcon className="h-3 w-3 text-emerald-300" />
             {copy.whatsappLabel}
           </a>
         </div>
@@ -76,9 +73,9 @@ export function PromoBanner() {
           type="button"
           onClick={handleDismiss}
           aria-label={copy.closeLabel}
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-white/80 transition hover:bg-white/15 hover:text-white"
+          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white/80 transition hover:bg-white/15 hover:text-white"
         >
-          <X className="h-4 w-4" />
+          <X className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>
