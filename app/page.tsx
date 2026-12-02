@@ -6,6 +6,7 @@ import { Services } from '@/components/site/services'
 import { Portfolio } from '@/components/site/portfolio'
 import { PageSpeedProof } from '@/components/site/pagespeed-proof'
 import { UrlDiagnostic } from '@/components/site/url-diagnostic'
+import { ProjectCalculator } from '@/components/site/project-calculator'
 import { Process } from '@/components/site/process'
 import { Booking } from '@/components/site/booking'
 import { Faq, FinalCta } from '@/components/site/faq'
@@ -25,6 +26,7 @@ export default function Page() {
         <Portfolio />
         <PageSpeedProof />
         <UrlDiagnostic />
+        <ProjectCalculator />
         <Process />
         <Booking bookingUrl={bookingUrl} />
         <Faq />
