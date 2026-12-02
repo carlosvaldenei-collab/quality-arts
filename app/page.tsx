@@ -19,25 +19,23 @@ export default function Page() {
   return (
     <>
       <PromoBanner />
-      <div className="transition-all duration-200 peer-[]:pt-10 peer-[]:[&>header]:top-10 peer-[]:[&>nav]:top-10">
-        <Navbar />
-        <main>
-          <Hero />
-          <SolutionSimulator />
-          <About />
-          <Services />
-          <Portfolio />
-          <PageSpeedProof />
-          <UrlDiagnostic />
-          <ProjectCalculator />
-          <Process />
-          <Booking bookingUrl={bookingUrl} />
-          <Faq />
-          <FinalCta />
-        </main>
-        <Footer />
-        <WhatsAppFloat />
-      </div>
+      <Navbar />
+      <main>
+        <Hero />
+        <SolutionSimulator />
+        <About />
+        <Services />
+        <Portfolio />
+        <PageSpeedProof />
+        <UrlDiagnostic />
+        <ProjectCalculator />
+        <Process />
+        <Booking bookingUrl={bookingUrl} />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
+      <WhatsAppFloat />
     </>
   )
 }

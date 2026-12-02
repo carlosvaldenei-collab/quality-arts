@@ -3,24 +3,24 @@
 import { useEffect, useState } from 'react'
 import { Gift, X } from 'lucide-react'
 import { useLanguage } from '@/components/site/language-provider'
-import { WhatsAppIcon } from '@/components/site/whatsapp-icon'
 import { PROMO_BANNER_COPY } from '@/lib/promo-banner-i18n'
 
 const WHATSAPP_NUMBER = '5535999503338'
-const STORAGE_KEY = 'qa_promo_banner_dismissed_v1'
+const STORAGE_KEY = 'qa_promo_modal_dismissed_v1'
 
 export function PromoBanner() {
   const { locale } = useLanguage()
   const copy = PROMO_BANNER_COPY[locale]
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(STORAGE_KEY) === '1') {
-        setVisible(false)
+      if (sessionStorage.getItem(STORAGE_KEY) !== '1') {
+        const timer = setTimeout(() => setVisible(true), 600)
+        return () => clearTimeout(timer)
       }
     } catch {
-      // ignora restrições de storage
+      setVisible(true)
     }
   }, [])
 
@@ -41,42 +41,51 @@ export function PromoBanner() {
 
   return (
     <div
-      id="promo-banner"
-      role="region"
-      aria-label={copy.badge}
-      className="peer fixed inset-x-0 top-0 z-50 flex h-10 items-center bg-royal text-white shadow-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="promo-modal-title"
+      onClick={handleDismiss}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-[2px] animate-in fade-in duration-200"
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 text-xs sm:px-6 lg:px-8">
-        <div className="flex flex-1 items-center justify-center gap-2 truncate">
-          <Gift className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
-          <span className="truncate font-medium">{copy.text}</span>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 font-semibold underline decoration-white/80 underline-offset-4 transition hover:text-amber-200"
-          >
-            {copy.ctaText}
-          </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden shrink-0 items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-white transition hover:bg-white/25 sm:inline-flex"
-          >
-            <WhatsAppIcon className="h-3 w-3 text-emerald-300" />
-            {copy.whatsappLabel}
-          </a>
-        </div>
-
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md rounded-2xl bg-white px-7 py-9 text-center shadow-2xl sm:px-10 sm:py-10"
+      >
         <button
           type="button"
           onClick={handleDismiss}
           aria-label={copy.closeLabel}
-          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white/80 transition hover:bg-white/15 hover:text-white"
+          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-5 w-5" />
         </button>
+
+        <div className="mx-auto flex h-16 w-16 items-center justify-center text-ink">
+          <Gift className="h-14 w-14 stroke-[1.6]" aria-hidden="true" />
+        </div>
+
+        <h2
+          id="promo-modal-title"
+          className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-[26px]"
+        >
+          {copy.title}
+        </h2>
+
+        <p className="mt-3 text-base leading-relaxed text-slate-600">
+          {copy.line1}
+          <br />
+          {copy.line2}
+        </p>
+
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleDismiss}
+          className="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-royal px-6 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-royal/90"
+        >
+          {copy.ctaText}
+        </a>
       </div>
     </div>
   )
