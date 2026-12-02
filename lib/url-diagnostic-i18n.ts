@@ -16,6 +16,16 @@ export interface DiagnosticResult {
   checks: DiagnosticCheckItem[]
 }
 
+const MULTI_PART_TLDS = [
+  '.com.br',
+  '.org.br',
+  '.gov.br',
+  '.net.br',
+  '.edu.br',
+  '.co.uk',
+  '.com.au',
+]
+
 export const URL_DIAGNOSTIC_COPY: Record<
   Locale,
   {
@@ -104,10 +114,18 @@ export function diagnoseDomainClient(rawInput: string): DiagnosticResult | null 
   }
 
   const parts = hostname.split('.')
-  const tld = parts[parts.length - 1] ?? ''
-  const hasValidTld = tld.length >= 2 && /^[a-z]+$/.test(tld)
+  const matchedMultiTld = MULTI_PART_TLDS.find((suffix) => hostname.endsWith(suffix))
+  const rootPartsCount = matchedMultiTld ? matchedMultiTld.split('.').length : 2
+  const tldLabel = matchedMultiTld
+    ? matchedMultiTld.replace(/^\./, '')
+    : (parts[parts.length - 1] ?? '')
+  const hasValidTld =
+    tldLabel.length >= 2 &&
+    tldLabel
+      .split('.')
+      .every((seg) => seg.length >= 2 && /^[a-z]+$/.test(seg))
   const isHttps = parsed.protocol === 'https:'
-  const hasSubdomain = parts.length > 2 || (hostname.endsWith('.com.br') && parts.length > 3)
+  const hasSubdomain = parts.length > rootPartsCount
   const isConciseDomain = hostname.length <= 24
   const hasCleanPath = parsed.pathname === '/' || parsed.pathname.length <= 30
 
@@ -116,8 +134,12 @@ export function diagnoseDomainClient(rawInput: string): DiagnosticResult | null 
       id: 'https',
       passed: isHttps,
       weight: 30,
-      detailPt: isHttps ? 'Endereço configurado para HTTPS seguro' : 'Endereço sem HTTPS (recomendado usar HTTPS)',
-      detailEn: isHttps ? 'Address configured for secure HTTPS' : 'Address without HTTPS (HTTPS recommended)',
+      detailPt: isHttps
+        ? 'Endereço configurado para HTTPS seguro'
+        : 'Endereço sem HTTPS (recomendado usar HTTPS)',
+      detailEn: isHttps
+        ? 'Address configured for secure HTTPS'
+        : 'Address without HTTPS (HTTPS recommended)',
     },
     {
       id: 'domain',
@@ -130,29 +152,41 @@ export function diagnoseDomainClient(rawInput: string): DiagnosticResult | null 
       id: 'tld',
       passed: hasValidTld,
       weight: 15,
-      detailPt: `Extensão de domínio (.${tld}) reconhecida`,
-      detailEn: `Domain extension (.${tld}) recognized`,
+      detailPt: `Extensão de domínio (.${tldLabel}) reconhecida`,
+      detailEn: `Domain extension (.${tldLabel}) recognized`,
     },
     {
       id: 'length',
       passed: isConciseDomain,
       weight: 10,
-      detailPt: isConciseDomain ? 'Nome de domínio direto e fácil de memorizar' : 'Domínio extenso — pode dificultar digitação',
-      detailEn: isConciseDomain ? 'Concise, easy-to-remember domain name' : 'Long domain — may be harder to type',
+      detailPt: isConciseDomain
+        ? 'Nome de domínio direto e fácil de memorizar'
+        : 'Domínio extenso — pode dificultar digitação',
+      detailEn: isConciseDomain
+        ? 'Concise, easy-to-remember domain name'
+        : 'Long domain — may be harder to type',
     },
     {
       id: 'subdomain',
       passed: !hasSubdomain,
       weight: 10,
-      detailPt: !hasSubdomain ? 'Domínio raiz limpo para marca principal' : 'Subdomínio detectado (verifique o destino principal)',
-      detailEn: !hasSubdomain ? 'Clean root domain for primary brand' : 'Subdomain detected (verify primary destination)',
+      detailPt: !hasSubdomain
+        ? 'Domínio raiz limpo para marca principal'
+        : 'Subdomínio detectado (verifique o destino principal)',
+      detailEn: !hasSubdomain
+        ? 'Clean root domain for primary brand'
+        : 'Subdomain detected (verify primary destination)',
     },
     {
       id: 'path',
       passed: hasCleanPath,
       weight: 10,
-      detailPt: hasCleanPath ? 'Caminho inicial enxuto e amigável' : 'Caminho inicial longo na URL informada',
-      detailEn: hasCleanPath ? 'Clean, concise entry path' : 'Long entry path in provided URL',
+      detailPt: hasCleanPath
+        ? 'Caminho inicial enxuto e amigável'
+        : 'Caminho inicial longo na URL informada',
+      detailEn: hasCleanPath
+        ? 'Clean, concise entry path'
+        : 'Long entry path in provided URL',
     },
   ]
 
