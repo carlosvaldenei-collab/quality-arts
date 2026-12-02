@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <>
       <PromoBanner />
-      <div className="pt-10 [&>header]:top-10 [&>nav]:top-10">
+      <div className="transition-all duration-200 peer-[]:pt-10 peer-[]:[&>header]:top-10 peer-[]:[&>nav]:top-10">
         <Navbar />
         <main>
           <Hero />

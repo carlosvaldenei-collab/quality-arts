@@ -44,7 +44,7 @@ export function PromoBanner() {
       id="promo-banner"
       role="region"
       aria-label={copy.badge}
-      className="fixed inset-x-0 top-0 z-50 flex h-10 items-center bg-royal text-white shadow-sm"
+      className="peer fixed inset-x-0 top-0 z-50 flex h-10 items-center bg-royal text-white shadow-sm"
     >
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 text-xs sm:px-6 lg:px-8">
         <div className="flex flex-1 items-center justify-center gap-2 truncate">
