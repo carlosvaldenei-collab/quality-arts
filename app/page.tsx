@@ -1,3 +1,4 @@
+import { PromoBanner } from '@/components/site/promo-banner'
 import { Navbar } from '@/components/site/navbar'
 import { Hero } from '@/components/site/hero'
 import { SolutionSimulator } from '@/components/site/solution-simulator'
@@ -17,6 +18,7 @@ export default function Page() {
 
   return (
     <>
+      <PromoBanner />
       <Navbar />
       <main>
         <Hero />
